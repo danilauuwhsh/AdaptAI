@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>AdaptAI — Быстрый старт карьеры</title>
+    <!-- Font Awesome 6 (иконки) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f4f7fc;
+            color: #1e2a3e;
+            padding: 30px 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 35px;
+            background: white;
+            padding: 20px 30px;
+            border-radius: 32px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+            border: 1px solid #e2edf2;
+        }
+
+        .logo h1 {
+            font-size: 1.9rem;
+            background: linear-gradient(135deg, #0b5e7e, #1e88e5);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .logo p {
+            font-size: 0.85rem;
+            color: #5f7f9e;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .btn-login {
+            background: transparent;
+            border: 2px solid #1e88e5;
+            color: #1e88e5;
+            padding: 10px 22px;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+        .btn-login:hover {
+            background: #e3f2fd;
+            transform: translateY(-2px);
+        }
+
+        .btn-premium {
+            background: linear-gradient(135deg, #f9a825, #ff6f00);
+            border: none;
+            color: white;
+            padding: 10px 22px;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 8px rgba(255,111,0,0.3);
+        }
+        .btn-premium:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255,111,0,0.4);
+        }
+
+        .random-ad {
+            background: #fff3e0;
+            border-left: 5px solid #ff9800;
+            padding: 10px 20px;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+        .random-ad i {
+            color: #ff9800;
+            margin-right: 8px;
+        }
+
+        /* сетка 2 колонки */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 0.9fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        /* общие карточки */
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 24px;
+            margin-bottom: 30px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.02);
+            border: 1px solid #e0edf2;
+            transition: all 0.2s;
+        }
+
+        .card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-left: 4px solid #1e88e5;
+            padding-left: 16px;
+        }
+
+        /* поля анкеты */
+        .form-group {
+            margin-bottom: 18px;
+        }
+        label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 6px;
+            color: #2c3e4e;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #cbdde6;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            transition: 0.2s;
+            background: #fefefe;
+        }
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #1e88e5;
+            box-shadow: 0 0 0 3px rgba(30,136,229,0.1);
+        }
+
+        button {
+            background: #1e88e5;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        button i {
+            font-size: 1rem;
+        }
+        button:hover {
+            background: #0b5e7e;
+            transform: translateY(-2px);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #1e88e5;
+            color: #1e88e5;
+        }
+        .btn-outline:hover {
+            background: #e3f2fd;
+            transform: none;
+        }
+        .btn-secondary {
+            background: #34a0a4;
+        }
+        .btn-secondary:hover {
+            background: #2b7a7e;
+        }
+
+        .resume-preview {
+            background: #f1f9fe;
+            border-radius: 20px;
+            padding: 16px;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            border: 1px dashed #5aa9dd;
+            max-height: 180px;
+            overflow-y: auto;
+        }
+
+        /* вакансия демо */
+        .vacancy-card {
+            background: #fafeff;
+            border-radius: 24px;
+            border: 1px solid #d9e6f2;
+            padding: 18px;
+            margin: 15px 0;
+        }
+        .vacancy-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .vacancy-title {
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
+        .company {
+            color: #2c7da0;
+            margin: 6px 0;
+        }
+        .fav-btn {
+            background: none;
+            color: #ffb74d;
+            font-size: 1.5rem;
+            padding: 5px;
+            width: auto;
+        }
+        .fav-btn.active {
+            color: #ff9800;
+        }
+        .vacancy-footer {
+            margin-top: 12px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .favorite-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+        .favorite-list li {
+            background: #f6fafd;
+            margin: 8px 0;
+            padding: 10px 12px;
+            border-radius: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .remove-fav {
+            color: #e07c7c;
+            cursor: pointer;
+            background: none;
+            padding: 4px 8px;
+            font-size: 0.8rem;
+        }
+
+        /* чат блок */
+        .chat-box {
+            background: #f9fafb;
+            border-radius: 24px;
+            padding: 16px;
+            height: 280px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+            border: 1px solid #e2edf2;
+        }
+        .message {
+            margin-bottom: 12px;
+            display: flex;
+            gap: 8px;
+        }
+        .bot-message {
+            background: #e9f0f5;
+            padding: 8px 14px;
+            border-radius: 20px;
+            max-width: 85%;
+        }
+        .user-message {
+            justify-content: flex-end;
+        }
+        .user-message .text {
+            background: #1e88e5;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 20px;
+        }
+        .chat-input {
+            display: flex;
+            gap: 12px;
+        }
+        .chat-input input {
+            flex: 1;
+        }
+
+        hr {
+            margin: 20px 0;
+            border-color: #d4e2ea;
+        }
+
+        @media (max-width: 880px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+            .header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .header-buttons {
+                justify-content: center;
+            }
+        }
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #6c8ea0;
+        }
+        .badge {
+            background: #eef2f5;
+            border-radius: 60px;
+            padding: 4px 12px;
+            font-size: 0.75rem;
+        }
+        .toast-notify {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #323232;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            z-index: 1000;
+            animation: fadeInOut 2s ease forwards;
+            pointer-events: none;
+        }
+        @keyframes fadeInOut {
+            0% { opacity: 0; transform: translateY(20px); }
+            15% { opacity: 1; transform: translateY(0); }
+            85% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(20px); visibility: hidden; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Шапка с рандомной рекламой работы и кнопками -->
+    <div class="header">
+        <div class="logo">
+            <h1><i class="fas fa-bolt"></i> AdaptAI</h1>
+            <p>Быстрый старт • Резюме за секунды • Умный подбор</p>
+        </div>
+        <div class="header-buttons">
+            <button class="btn-login" id="fakeLoginBtn"><i class="fas fa-user-circle"></i> Войти</button>
+            <button class="btn-premium" id="fakePremiumBtn"><i class="fas fa-crown"></i> Premium подписка</button>
+        </div>
+        <div class="random-ad" id="randomAdBlock">
+            <i class="fas fa-ad"></i> <span id="randomAdText">🔥 Горячая вакансия: Удаленный Python-разработчик до 350к</span>
+        </div>
+    </div>
+
+    <div class="main-grid">
+        <!-- ЛЕВАЯ КОЛОНКА: Анкета + создание резюме + список избранных -->
+        <div>
+            <!-- Анкета -->
+            <div class="card">
+                <h2><i class="fas fa-user-edit"></i> Заполните анкету</h2>
+                <div class="form-group">
+                    <label>ФИО</label>
+                    <input type="text" id="fullName" placeholder="Иванов Иван Иванович" value="Алексей Смирнов">
+                </div>
+                <div class="form-group">
+                    <label>Желаемая должность</label>
+                    <input type="text" id="jobTitle" placeholder="Frontend-разработчик" value="Frontend-разработчик (React)">
+                </div>
+                <div class="form-group">
+                    <label>Навыки (через запятую)</label>
+                    <textarea rows="2" id="skills">JavaScript, React, HTML/CSS, Figma, Git</textarea>
+                </div>
+                <div class="form-group">
+                    <label>Опыт (лет)</label>
+                    <input type="text" id="experience" value="3 года">
+                </div>
+                <button id="generateResumeBtn"><i class="fas fa-magic"></i> 🤖 ИИ сделает красивое резюме</button>
+                <div id="resumeOutput" class="resume-preview" style="display: none;">
+                    <!-- здесь будет сгенерированное резюме -->
+                </div>
+            </div>
+
+            <!-- Список избранных вакансий -->
+            <div class="card">
+                <h2><i class="fas fa-heart" style="color:#ff7b54;"></i> Избранные вакансии</h2>
+                <ul id="favoritesList" class="favorite-list">
+                    <li style="color:#859dae;">⭐ Добавьте понравившиеся вакансии</li>
+                </ul>
+                <div class="badge" style="margin-top: 12px;"><i class="fas fa-info-circle"></i> Нажмите ☆ у вакансии → добавится сюда</div>
+            </div>
+        </div>
+
+        <!-- ПРАВАЯ КОЛОНКА: Поиск вакансий + Чат ИИ -->
+        <div>
+            <!-- Поиск вакансии (демо-кнопка с одной вакансией) -->
+            <div class="card">
+                <h2><i class="fas fa-search-location"></i> Поиск работы</h2>
+                <p style="margin-bottom: 15px;">🔍 Нажмите кнопку — ИИ проанализирует все сайты и покажет идеальную вакансию .</p>
+                <button id="searchVacancyBtn"><i class="fas fa-robot"></i> Найти подходящую вакансию</button>
+                <div id="vacancyResult" style="margin-top: 20px;">
+                    <!-- Здесь будет отображаться демо-вакансия -->
+                </div>
+            </div>
+
+            <!-- Чат с ИИ-помощником по выбору профессии -->
+            <div class="card">
+                <h2><i class="fas fa-comment-dots"></i> Чат с AI-карьерным консультантом</h2>
+                <div id="chatMessages" class="chat-box">
+                    <div class="message">
+                        <div class="bot-message">👋 Привет! Я ИИ-помощник. Спроси меня, какую работу выбрать с твоими навыками. Например: "У меня навыки Python и HTML, кем работать?"</div>
+                    </div>
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="chatInput" placeholder="Спросите у ИИ о выборе профессии...">
+                    <button id="sendChatBtn"><i class="fas fa-paper-plane"></i> Отправить</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Доп. рандомная реклама внизу для вида -->
+    <div style="background: white; border-radius: 28px; padding: 16px 24px; text-align: center; border: 1px solid #e0edf2;">
+        <i class="fas fa-chalkboard-user"></i>  Рекламный блок: <strong>🔥 Быстрый старт в IT — курсы с трудоустройством от 0 до Junior за 4 месяца</strong> | <i class="fas fa-gem"></i> Получи грант на обучение!
+    </div>
+    <footer>© AdaptAI — ваш проводник в мир работы.</footer>
+</div>
+
+<script>
+    // ---------- ГЛОБАЛЬНЫЕ ДАННЫЕ ----------
+    // демо-вакансия, которая показывается при поиске
+    const DEMO_VACANCY = {
+        id: "vac_001",
+        title: "Middle Frontend-разработчик (React)",
+        company: "ООО «ТехноСтар»",
+        location: "Москва / удаленно",
+        salary: "180 000 – 220 000 руб.",
+        description: "Разработка SPA, работа в команде, гибкий график, медстраховка.",
+        tags: ["React", "TypeScript", "Redux"]
+    };
+
+    // Второй вариант вакансии, чтобы иногда менять (для демо рандома)
+    const DEMO_VACANCY_ALT = {
+        id: "vac_002",
+        title: "Data Analyst (Python/SQL)",
+        company: "Аналитический центр «BigData»",
+        location: "Санкт-Петербург / гибрид",
+        salary: "170 000 – 210 000 руб.",
+        description: "Работа с дашбордами, построение отчетов, бонусы по KPI.",
+        tags: ["Python", "SQL", "Tableau"]
+    };
+
+    let currentDisplayedVacancy = { ...DEMO_VACANCY };   // текущая показываемая вакансия
+    let favorites = [];   // массив избранных вакансий (объекты)
+    
+    // DOM элементы
+    const generateResumeBtn = document.getElementById('generateResumeBtn');
+    const resumeOutputDiv = document.getElementById('resumeOutput');
+    const searchVacancyBtn = document.getElementById('searchVacancyBtn');
+    const vacancyResultDiv = document.getElementById('vacancyResult');
+    const favoritesListEl = document.getElementById('favoritesList');
+    const chatMessagesDiv = document.getElementById('chatMessages');
+    const chatInput = document.getElementById('chatInput');
+    const sendChatBtn = document.getElementById('sendChatBtn');
+    const randomAdSpan = document.getElementById('randomAdText');
+    const fakeLoginBtn = document.getElementById('fakeLoginBtn');
+    const fakePremiumBtn = document.getElementById('fakePremiumBtn');
+
+    // --- Функция для всплывающих уведомлений (для кнопок входа и премиум) ---
+    function showToast(message) {
+        const toast = document.createElement('div');
+        toast.className = 'toast-notify';
+        toast.innerHTML = message;
+        document.body.appendChild(toast);
+        setTimeout(() => {
+            if (toast && toast.remove) toast.remove();
+        }, 2000);
+    }
+
+    // --- Обработчики для демо-кнопок ---
+    fakeLoginBtn.addEventListener('click', () => {
+        showToast('🔐 Демо-версия: вход в аккаунт будет доступен в следующем обновлении');
+    });
+
+    fakePremiumBtn.addEventListener('click', () => {
+        showToast('💎 Премиум подписка: откроет ИИ-анализ рынка и приоритетный отклик! (демо)');
+    });
+
+    // --- ФУНКЦИЯ РАНДОМНОЙ РЕКЛАМЫ (меняется каждые 15 секунд) ---
+    const adsList = [
+        "💼 Срочно! Senior Java-разработчик, удаленка, зп до 400к",
+        "🚀 Стажировка в Яндекс: набирают джуниоров с бесплатным обучением",
+        "🎯 Вакансия дня: Product Manager в EdTech, полный удаленный формат",
+        "⭐️ Твоя идеальная работа: международная компания ищет Frontend-лида",
+        "💎 Реклама: Напиши резюме с AdaptAI — карьерный рост обеспечен!"
+    ];
+    function updateRandomAd() {
+        const randomIndex = Math.floor(Math.random() * adsList.length);
+        randomAdSpan.textContent = adsList[randomIndex];
+    }
+    setInterval(updateRandomAd, 15000);
+    updateRandomAd(); // сразу
+
+    // --- ИИ ДЛЯ СОЗДАНИЯ РЕЗЮМЕ (работает: генерирует красивый текст на основе полей анкеты)---
+    function generateBeautifulResume() {
+        const name = document.getElementById('fullName').value.trim() || "Кандидат";
+        const job = document.getElementById('jobTitle').value.trim() || "Специалист";
+        const skillsRaw = document.getElementById('skills').value.trim() || "Коммуникабельность, обучаемость";
+        const experience = document.getElementById('experience').value.trim() || "1 год";
+        
+        // превращаем навыки в красивый список
+        let skillsList = skillsRaw.split(',').map(s => s.trim()).filter(s => s);
+        let skillsFormatted = skillsList.map(skill => `• ${skill}`).join('\n');
+        
+        const resumeText = `
+✨✨✨ ВАШЕ ПРОФЕССИОНАЛЬНОЕ РЕЗЮМЕ (сгенерировано ИИ) ✨✨✨
+
+👤 ${name}
+🎯 Цель: ${job}
+
+💼 Опыт работы: ${experience} в IT-сфере, успешная реализация проектов, ориентация на результат.
+
+🛠 Ключевые навыки:
+${skillsFormatted}
+
+🏆 Достижения: Участие в масштабировании продуктов, оптимизация процессов, улучшение пользовательского опыта. 
+Рекомендации: готов к полной занятости / проектной работе.
+
+📢 Резюме подготовлено AI-помощником AdaptAI. Выделите его среди других кандидатов!
+        `;
+        return resumeText;
+    }
+
+    generateResumeBtn.addEventListener('click', () => {
+        const beautiful = generateBeautifulResume();
+        resumeOutputDiv.style.display = 'block';
+        resumeOutputDiv.innerHTML = `<i class="fas fa-check-circle" style="color:#1e88e5;"></i> <strong>ИИ-резюме готово:</strong><br><pre style="white-space: pre-wrap; font-family: inherit; margin-top: 8px;">${beautiful}</pre>`;
+        // плавный скролл
+        resumeOutputDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    // --- ПОИСК ВАКАНСИИ (имитация парсинга по всем сайтам, выводит одну вакансию) ---
+    function renderVacancyCard(vacancy, showFavButton = true) {
+        const isFav = favorites.some(fav => fav.id === vacancy.id);
+        const favBtnHtml = showFavButton ? `<button class="fav-btn ${isFav ? 'active' : ''}" data-id="${vacancy.id}" data-title="${vacancy.title}" data-company="${vacancy.company}" data-location="${vacancy.location}" data-salary="${vacancy.salary}" data-description="${vacancy.description}"><i class="fas ${isFav ? 'fa-star' : 'fa-star'}">
